@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<title>有余</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#344253;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px 38px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:14px;background:#dfebe9;display:grid;place-items:center;color:#54877e}
+h1{font-size:22px;letter-spacing:3px;margin:0}h2{font-size:15px;margin:0}.sub,.muted{font-size:11px;color:#8794a4;margin-top:4px}
+.date{font-size:12px;color:#657a90;background:white;border-radius:20px;padding:9px 12px}
+.card{background:#fff;border-radius:22px;padding:17px;margin-top:16px;box-shadow:0 4px 18px #60748c09}
+.hero{background:linear-gradient(125deg,#dceaf5,#e2efed 70%,#e8e5f2);border-radius:24px;padding:19px;margin-top:19px}
+.label{color:#526c81;font-size:13px}.big{font-size:35px;font-weight:600;margin:8px 0 14px;overflow-wrap:anywhere}
+.track{height:6px;background:#ffffffa8;border-radius:8px;overflow:hidden}.fill{height:100%;background:#6f9c9d;border-radius:8px}
+.smallrow{display:flex;justify-content:space-between;gap:8px;color:#5e7486;font-size:11px;margin-top:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:17px}.stats>div+div{border-left:1px solid #ffffffa8;padding-left:15px}.stats span{font-size:11px;color:#627884}.stats b{display:block;font-size:17px;margin-top:5px}
+button,input,select{font:inherit}button{cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f4f8;padding:4px;border-radius:13px}
+.tabs button{border:0;background:none;border-radius:10px;padding:11px;color:#8491a2}.tabs .on{background:white;color:#527a96;box-shadow:0 2px 6px #70839c19}
+.amount{display:flex;align-items:center;gap:8px;border-bottom:1px solid #edf0f4;padding:14px 0 10px}
+.amount span{font-size:24px}.amount input{border:0;width:100%;font-size:30px;background:none;color:#334255;outline:none}
+.clear{border:0;background:none;color:#8b98a8;font-size:12px}
+.hint{font-size:12px;line-height:1.7;color:#758296;padding:9px 1px;min-height:26px}.warn{color:#a05f79}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 4px;margin:12px 0}
+.cat{border:0;background:none;color:#66778a;font-size:11px;display:flex;align-items:center;flex-direction:column;gap:6px;padding:2px}
+.cat i,.catIcon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-style:normal;background:#e7eef4}
+.cat.sel i{outline:1.5px solid #678e9e;outline-offset:2px}.cat.sel{color:#36566a;font-weight:600}
+input.note,select{border:0;border-radius:12px;background:#f4f6f9;padding:12px;color:#617286;min-width:0}.note{flex:1}select{width:112px}
+.actions{display:flex;gap:8px;margin-top:10px}.btn{border:0;border-radius:13px;padding:13px 12px;background:#5e8299;color:#fff;flex:1}.light{background:#edf1f5;color:#657b91}.soft{background:#f0e8f2;color:#806a91}
+.preview{background:#f0f6f4;border-radius:15px;padding:14px;margin:12px 0;font-size:13px;line-height:1.8}.preview p{margin:8px 0 0;color:#667b79}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center}.stat{display:flex;align-items:center;gap:9px;padding:9px 0;font-size:13px}.dot{width:9px;height:9px;border-radius:50%}.stat small{color:#8a97a5}.stat b{margin-left:auto;font-weight:500}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f2f5}.item:last-child{border:0}.item .desc{flex:1}.item small{display:block;color:#8c98a7;font-size:11px;margin-top:4px}.item button{border:0;background:none;color:#627b90;padding:6px}
+.empty{text-align:center;color:#8a97a6;padding:18px 0}.link{border:0;background:none;color:#607f98;padding:8px 0}
+dialog{border:0;border-radius:22px;width:calc(100% - 34px);max-width:390px;padding:20px;color:#334255}dialog::backdrop{background:#23394c66}
+.dialogInput{width:100%;border:0;border-radius:12px;background:#f3f6f8;padding:13px;margin:8px 0 12px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#34495d;color:white;border-radius:20px;padding:12px 17px;font-size:13px;max-width:90%;z-index:5}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">余</div><div><h1>有余</h1><div class="sub">好好生活，慢慢有余。</div></div></div><div class="date" id="period"></div></header>
+
+<section class="hero">
+<div class="row"><span class="label" id="remainLabel">本期可消费</span><button class="clear" id="budgetBtn">调整预算</button></div>
+<div class="big" id="remain"></div><div class="track"><div class="fill" id="fill"></div></div>
+<div class="smallrow"><span id="used"></span><span id="budgetLabel"></span></div>
+<div class="stats"><div><span>本期消费</span><b id="spent"></b></div><div><span>本期已存</span><b id="saved"></b></div></div>
+</section>
+
+<section class="card">
+<div class="tabs"><button id="recordTab" class="on">记一笔</button><button id="tryTab">买之前算一算</button></div>
+<div class="amount"><span>¥</span><input id="amount" inputmode="decimal" placeholder="0.00" aria-label="金额"><button class="clear" id="clear">清空</button></div>
+<div class="hint" id="hint">填金额，小岚会在这儿说两句。</div>
+<div id="recordPane">
+<div class="cats" id="cats"></div>
+<div class="row"><input class="note" id="note" maxlength="40" placeholder="花在哪里了？"><select id="day" aria-label="日期"></select></div>
+<div class="actions"><button class="btn" id="save">记下这笔</button></div>
+</div>
+<div id="tryPane" hidden><div class="preview" id="estimate"></div><div class="actions"><button class="btn light" id="skip">先不买了</button><button class="btn" id="toRecord">记下这笔消费</button></div></div>
+<div class="actions"><button class="btn soft" id="roast">骂回去</button></div>
+<div class="hint" id="roastReply" hidden></div>
+</section>
+
+<section class="card"><div class="sectionTitle"><h2>钱都去哪了</h2><span class="muted">本期统计</span></div><div id="categoryStats"></div></section>
+<section class="card"><div class="sectionTitle"><h2>收支明细</h2><span class="muted" id="count"></span></div><div id="list"></div>
+<button class="link" id="export">导出账单备份</button> · <button class="link" id="importBtn">导入备份</button><input id="file" type="file" accept=".json,application/json" hidden>
+</section>
+<section class="card"><div class="sectionTitle"><h2>小岚的消息盒子</h2><button class="link" id="newMessage">来条碎碎念</button></div><div id="messages" class="muted">还没有消息，点一下让小岚说两句。</div></section>
+<footer class="muted" style="text-align:center;line-height:1.8;margin-top:18px">账目保存在此设备的 Safari 中。建议定期导出备份。<br>体验账目会自动生成，可在“清空账单”后开始正式记录。</footer>
+<div class="actions"><button class="link" id="clearAll">清空账单</button></div>
+</main>
+<dialog id="budgetDialog"><h2>设置本期预算</h2><p class="muted">默认按每半月 1000 元生活费，先存 150 元，可消费预算 850 元。</p><input class="dialogInput" id="budgetInput" inputmode="decimal" placeholder="例如 850"><div class="actions"><button class="btn light" id="cancelBudget">取消</button><button class="btn" id="saveBudget">保存</button></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id), now=new Date(), day=now.getDate(), month=now.getMonth()+1;
+const periodStart=day<=15?1:16, periodEnd=day<=15?15:new Date(now.getFullYear(),now.getMonth()+1,0).getDate(), daysLeft=Math.max(1,periodEnd-day+1);
+$('period').textContent=month+'月 · '+(day<=15?'上半月':'下半月');
+const cats=[['餐饮','餐','#dfeee9','#56877b'],['购物','购','#eee8f5','#8972a7'],['交通','行','#e3edf7','#6385a7'],['娱乐','乐','#f5e8ef','#a66f91'],['校园','校','#e4eeee','#548783'],['健康','健','#f6e9ed','#a86d83'],['其他','他','#edf0f3','#758596'],['存钱','存','#e1eee6','#52836b']];
+const roastLines=['又是一个看起来不贵的东西。你每月多花的那几百块，就是这么来的。','喜欢和需要是两个词，大学生应该认识吧。','你是喜欢它，还是喜欢下单那一瞬间？','商家完成了业绩，你完成了超支。','不买立省百分之百，这优惠比满减实在。','这东西是限量的，你的生活费也是。','先别付款，给理智一点加载时间。','你缺的真的是这个东西吗？'];
+const comeback=[['你一个记账的管得还挺宽。','当初求我管管你的人是谁来着？'],['我花我自己的钱关你屁事。','确实不关我的事，月底吃泡面也不是我吃。'],['你有病吧小岚。','有点，见不得你乱花钱的职业病。'],['你懂个屁，这个真的很好看。','我懂，好看是优点，没预算是问题。'],['我就买！气死你！','你花钱气一个没有银行卡的程序，值得吗？'],['能不能说点人话？','能。咱先放一晚再决定好不好。']];
+const defaultState={budget:85000,bills:[],messages:[]};
+let state;
+try{state=JSON.parse(localStorage.getItem('youyu-v1'))||defaultState}catch(e){state=defaultState}
+if(!state||!Array.isArray(state.bills))state=defaultState;
+let selected=0, mode='record';
+function persist(){try{localStorage.setItem('youyu-v1',JSON.stringify(state))}catch(e){toast('保存失败，先导出备份试试')}}
+function cents(v){v=(v||'').trim().replace(/[，。]/g,'.');if(!/^(?:\d{1,7}(?:\.\d{0,2})?|\.\d{1,2})$/.test(v))return 0;return Math.round(Number(v)*100)}
+function money(n){return '¥'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function spending(){return state.bills.filter(x=>x.cat!==7).reduce((a,x)=>a+x.amount,0)}
+function saving(){return state.bills.filter(x=>x.cat===7).reduce((a,x)=>a+x.amount,0)}
+let toastTimer;function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2200)}
+function drawCats(){const el=$('cats');el.replaceChildren();cats.forEach((c,i)=>{const b=document.createElement('button');b.className='cat'+(i===selected?' sel':'');const ic=document.createElement('i');ic.textContent=c[1];ic.style.background=c[2];ic.style.color=c[3];const t=document.createElement('span');t.textContent=c[0];b.append(ic,t);b.onclick=()=>{selected=i;drawCats()};el.append(b)})}
+for(let d=day;d>=periodStart;d--){const o=document.createElement('option');o.value=d;o.textContent=d===day?'今天':d===day-1?'昨天':month+'月'+d+'日';$('day').append(o)}
+function render(){
+ const spent=spending(),saved=saving(),remaining=state.budget-spent-saved,pct=state.budget?(spent+saved)/state.budget*100:0;
+ $('remainLabel').textContent=remaining<0?'本期超出预算':'本期可消费（已扣存钱）';
+ $('remain').textContent=money(Math.abs(remaining));$('remain').classList.toggle('warn',remaining<0);
+ $('fill').style.width=Math.min(100,Math.max(0,pct))+'%';$('fill').style.background=pct>=100?'#b56c87':'#6f9c9d';
+ $('used').textContent='已用 '+pct.toFixed(0)+'%';$('budgetLabel').textContent='本期总预算 '+money(state.budget);
+ $('spent').textContent=money(spent);$('saved').textContent=money(saved);
+ const sums=cats.map((c,i)=>state.bills.filter(x=>x.cat===i).reduce((a,x)=>a+x.amount,0)).filter(x=>x>0),stats=$('categoryStats');stats.replaceChildren();
+ if(!sums.length){stats.className='empty';stats.textContent='还没有支出记录。'}else{stats.className='';cats.forEach((c,i)=>{const n=state.bills.filter(x=>x.cat===i).reduce((a,x)=>a+x.amount,0);if(!n)return;const row=document.createElement('div');row.className='stat';const dot=document.createElement('i');dot.className='dot';dot.style.background=c[3];const name=document.createElement('span');name.textContent=c[0];const val=document.createElement('b');val.textContent=money(n);row.append(dot,name,val);stats.append(row)})}
+ const list=$('list');list.replaceChildren();$('count').textContent=state.bills.length+'笔';
+ if(!state.bills.length){list.className='empty';list.textContent='还没有记录。'}else{list.className='';[...state.bills].sort((a,b)=>b.day-a.day).forEach(x=>{const c=cats[x.cat],row=document.createElement('div');row.className='item';const ic=document.createElement('div');ic.className='catIcon';ic.textContent=c[1];ic.style.color=c[3];ic.style.background=c[2];const desc=document.createElement('div');desc.className='desc';const title=document.createElement('span');title.textContent=x.note||c[0];const sub=document.createElement('small');sub.textContent=month+'月'+x.day+'日 · '+c[0];desc.append(title,sub);const val=document.createElement('b');val.textContent='−'+money(x.amount);const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{state.bills=state.bills.filter(y=>y.id!==x.id);persist();render();toast('删掉啦')};row.append(ic,desc,val,del);list.append(row)})}
+ drawMessages();updateHint();
+}
+function updateHint(){const n=cents($('amount').value),rem=state.budget-spending()-saving();if(!n){$('hint').textContent=rem<=0?'预算已经用完了，先缓缓吧。':'填金额，小岚会在这儿说两句。';$('hint').className='hint';updateEstimate();return}
+ let msg=n>=50000?'一笔花掉半期生活费的一半。你确定不是拿下半个月开玩笑？':n>=30000?'你每月多花的几百块，可能就是从这种“就这一次”里长出来的。':n>=20000?'这笔不小。买完之后，剩下的日子也要一起过。':n>=10000?'你是需要它，还是刚好刷到了？先放一晚再说。':n>=5000?'单看不贵，攒起来可就不是这个数了。':'小钱也记一下，月底别让它们组团来吓你。';
+ if(selected===7)msg=n>=15000?'这次存够半月目标了，别又把它转回来花掉。':'存钱也算一笔，给未来的你留点底气。';
+ else if(n+spending()+saving()>state.budget)msg='买完会超预算。你想要的是这个东西，还是月底再开口要钱的机会？';
+ $('hint').textContent=msg;$('hint').className='hint'+(n+spending()+saving()>state.budget&&selected!==7?' warn':'');updateEstimate()}
+function updateEstimate(){const n=cents($('amount').value),remain=state.budget-spending()-saving(),after=remain-n;$('estimate').replaceChildren();const p=document.createElement('div');p.innerHTML=n?'<div class="row"><span>'+(after<0?'买完会超支':'买完还剩')+'</span><b>'+money(Math.abs(after))+'</b></div><p>'+(after<0?'预算不够就先别硬买，给自己一晚冷静时间。':'算完再决定，不急着下单。')+'</p>':'<p>输入价格，看看买完这期还剩多少。</p>';$('estimate').append(p)}
+function message(){const pool=['今天不查账，单纯路过。记得吃饭，省钱不是让你修仙。','别人的存钱靠自律，你的存钱靠我盯着。','今天过得怎么样？别只顾着省钱，饭也要好好吃。','路过提醒：喜欢的东西可以先放购物车，钱先别放出去。','半月存钱目标记得安排一下，未来的你会谢谢现在的你。'];state.messages.unshift({text:pool[Math.floor(Math.random()*pool.length)],time:new Date().toLocaleString('zh-CN')});state.messages=state.messages.slice(0,20);persist();drawMessages()}
+function drawMessages(){const el=$('messages');el.replaceChildren();if(!state.messages.length){el.textContent='还没有消息，点一下让小岚说两句。';return}state.messages.slice(0,5).forEach(m=>{const p=document.createElement('p');p.style.lineHeight='1.6';p.textContent=m.text+' · '+m.time;el.append(p)})}
+$('amount').oninput=updateHint;$('clear').onclick=()=>{$('amount').value='';updateHint()};
+$('save').onclick=()=>{const n=cents($('amount').value);if(!n){toast('先填个有效金额吧');return}state.bills.unshift({id:Date.now(),cat:selected,amount:n,note:$('note').value.trim(),day:Number($('day').value)});persist();$('amount').value='';$('note').value='';selected=0;drawCats();render();toast(selected===7?'存钱记好啦':'记下啦')};
+$('recordTab').onclick=()=>{mode='record';$('recordPane').hidden=false;$('tryPane').hidden=true;$('recordTab').classList.add('on');$('tryTab').classList.remove('on');updateHint()};
+$('tryTab').onclick=()=>{mode='try';$('recordPane').hidden=true;$('tryPane').hidden=false;$('tryTab').classList.add('on');$('recordTab').classList.remove('on');updateHint()};
+$('toRecord').onclick=()=>{if(!cents($('amount').value)){toast('先填价格');return}selected=1;drawCats();$('note').value='想买的东西';mode='record';$('recordPane').hidden=false;$('tryPane').hidden=true;$('recordTab').classList.add('on');$('tryTab').classList.remove('on');updateHint()};
+$('skip').onclick=()=>{$('amount').value='';$('note').value='';mode='record';$('recordPane').hidden=false;$('tryPane').hidden=true;$('recordTab').classList.add('on');$('tryTab').classList.remove('on');updateHint();toast('好，先把钱留住')};
+$('budgetBtn').onclick=()=>{$('budgetInput').value=(state.budget/100).toFixed(2);$('budgetDialog').showModal()};
+$('cancelBudget').onclick=()=>$('budgetDialog').close();$('saveBudget').onclick=()=>{const n=cents($('budgetInput').value);if(!n){toast('请输入有效预算');return}state.budget=n;persist();$('budgetDialog').close();render();toast('预算改好啦')};
+$('roast').onclick=()=>{const x=comeback[Math.floor(Math.random()*comeback.length)];$('roastReply').hidden=false;$('roastReply').textContent='你：'+x[0]+'　小岚：'+x[1]};
+$('newMessage').onclick=message;
+$('clearAll').onclick=()=>{if(confirm('确定清空这台手机上的账单吗？建议先导出备份。')){state.bills=[];persist();render();toast('账单清空啦')}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='youyu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data.bills)||typeof data.budget!=='number')throw Error();state=data;persist();render();toast('备份导入成功')}catch(err){toast('文件不对，没能导入')}e.target.value=''};
+render();
+</script>
+</body>
+</html>
